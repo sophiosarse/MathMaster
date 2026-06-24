@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathMaster - ისწავლე მათემატიკა მარტივად</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-calculator"></i>
+        <span>MathMaster</span>
+    </div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#">მთავარი</a></li>
+            <li><a href="#topics">თემები</a></li>
+            <li><a href="#progress">პროგრესი</a></li>
+        </ul>
+    </nav>
+
+</header>
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>ისწავლე მათემატიკა მარტივად</h1>
+
+        <p>
+            თეორია, მაგალითები, სავარჯიშოები და ტესტები ერთ სივრცეში.
+        </p>
+
+        <a href="#topics" class="hero-btn">
+            დაწყება
+        </a>
+    </div>
+
+</section>
+
+<section id="topics" class="topics-section">
+
+    <h2>აირჩიე თემა</h2>
+
+    <div class="topics-grid">
+
+        <a href="pages/fractions.html" class="topic-card">
+            <i class="fa-solid fa-pizza-slice"></i>
+            <h3>წილადები</h3>
+            <p>მრიცხველი, მნიშვნელი, მოქმედებები</p>
+        </a>
+
+        <a href="pages/percentages.html" class="topic-card">
+            <i class="fa-solid fa-percent"></i>
+            <h3>პროცენტები</h3>
+            <p>პროცენტის გამოთვლა და გამოყენება</p>
+        </a>
+
+        <a href="pages/algebra.html" class="topic-card">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>ალგებრა</h3>
+            <p>განტოლებები და უცნობები</p>
+        </a>
+
+        <a href="pages/geometry.html" class="topic-card">
+            <i class="fa-solid fa-compass-drafting"></i>
+            <h3>გეომეტრია</h3>
+            <p>ფიგურები და ფორმულები</p>
+        </a>
+        <a href="pages/powers.html" class="topic-card">
+            <i class="fa-solid fa-superscript"></i>
+            <h3>ხარისხები</h3>
+            <p>ხარისხის წესები</p>
+        </a>
+        <a href="pages/roots.html" class="topic-card">
+            <i class="fa-solid fa-square-root-variable"></i>
+            <h3>ფესვები</h3>
+            <p>კვადრატული ფესვები</p>
+        </a>
+    </div>
+
+</section>
+
+<section id="progress" class="stats-section">
+
+    <h2>შენი პროგრესი</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3 id="xp-value">0</h3>
+            <p>XP</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="level-value">1</h3>
+            <p>დონე</p>
+        </div>
+        <div class="stat-card">
+            <h3 id="completed-topics">0</h3>
+            <p>დასრულებული თემები</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="progress-section">
+    <h2>საერთო პროგრესი</h2>
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <p id="progress-text">0%</p>
+
+</section>
+
+<footer class="footer">
+    <p>
+        © 2026 MathMaster
+    </p>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
