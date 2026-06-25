@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>რეგისტრაცია - MathMaster</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="navbar">
+    <a class="logo" href="index.html">MathMaster</a>
+    <div class="nav-links">
+        <a href="login.html">შესვლა</a>
+    </div>
+</nav>
+
+<main class="quiz-page">
+    <section class="quiz-card">
+        <div class="section-title">
+            <h2>რეგისტრაცია</h2>
+            <p>შექმენი ანგარიში, რომ შენი XP, დონე და ტესტების შედეგები MongoDB-ში შეინახოს.</p>
+        </div>
+
+        <form id="registerForm" class="auth-form">
+            <label>მომხმარებლის სახელი</label>
+            <input id="registerUsername" type="text" required minlength="3" placeholder="მაგ: mariam" />
+
+            <label>პაროლი</label>
+            <input id="registerPassword" type="password" required minlength="6" placeholder="მინიმუმ 6 სიმბოლო" />
+
+            <button class="btn primary" type="submit">რეგისტრაცია</button>
+        </form>
+
+        <p class="auth-text">
+            უკვე გაქვს ანგარიში?
+            <a href="login.html">შესვლა</a>
+        </p>
+
+        <div id="authMessage"></div>
+    </section>
+</main>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,134 +1,125 @@
 <!DOCTYPE html>
-
 <html lang="ka">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MathMaster - ისწავლე მათემატიკა მარტივად</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <link rel="stylesheet" href="style.css">
-
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MathMaster - მათემატიკის ქართული პლატფორმა</title>
+    <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<header class="navbar">
-
-    <div class="logo">
-        <i class="fa-solid fa-calculator"></i>
+<nav class="navbar">
+    <a class="logo" href="index.html">
+        <img src="assets/images/logo.png" alt="MathMaster ლოგო">
         <span>MathMaster</span>
+    </a>
+    <div class="nav-links">
+        <a href="#topics">თემები</a>
+        <a href="#achievements">მიღწევები</a>
+        <a href="#progress">პროგრესი</a>
     </div>
+</nav>
 
-    <nav>
-        <ul class="nav-links">
-            <li><a href="#">მთავარი</a></li>
-            <li><a href="#topics">თემები</a></li>
-            <li><a href="#progress">პროგრესი</a></li>
-        </ul>
-    </nav>
-
-</header>
-<section class="hero">
-
+<header class="hero home-hero">
     <div class="hero-content">
-
-        <h1>ისწავლე მათემატიკა მარტივად</h1>
-
-        <p>
-            თეორია, მაგალითები, სავარჯიშოები და ტესტები ერთ სივრცეში.
-        </p>
-
-        <a href="#topics" class="hero-btn">
-            დაწყება
-        </a>
+        <span class="badge">ქართული მათემატიკის პლატფორმა</span>
+        <h1>ისწავლე მათემატიკა მარტივად, ნაბიჯ-ნაბიჯ</h1>
+        <p>წილადები, პროცენტები, ალგებრა, გეომეტრია, ხარისხები და ფესვები ერთ თანამედროვე სასწავლო სივრცეში.</p>
+        <a class="btn primary" href="#topics">სწავლის დაწყება</a>
     </div>
+</header>
 
-</section>
-
-<section id="topics" class="topics-section">
-
-    <h2>აირჩიე თემა</h2>
-
-    <div class="topics-grid">
-
-        <a href="pages/fractions.html" class="topic-card">
-            <i class="fa-solid fa-pizza-slice"></i>
-            <h3>წილადები</h3>
-            <p>მრიცხველი, მნიშვნელი, მოქმედებები</p>
-        </a>
-
-        <a href="pages/percentages.html" class="topic-card">
-            <i class="fa-solid fa-percent"></i>
-            <h3>პროცენტები</h3>
-            <p>პროცენტის გამოთვლა და გამოყენება</p>
-        </a>
-
-        <a href="pages/algebra.html" class="topic-card">
-            <i class="fa-solid fa-chart-line"></i>
-            <h3>ალგებრა</h3>
-            <p>განტოლებები და უცნობები</p>
-        </a>
-
-        <a href="pages/geometry.html" class="topic-card">
-            <i class="fa-solid fa-compass-drafting"></i>
-            <h3>გეომეტრია</h3>
-            <p>ფიგურები და ფორმულები</p>
-        </a>
-        <a href="pages/powers.html" class="topic-card">
-            <i class="fa-solid fa-superscript"></i>
-            <h3>ხარისხები</h3>
-            <p>ხარისხის წესები</p>
-        </a>
-        <a href="pages/roots.html" class="topic-card">
-            <i class="fa-solid fa-square-root-variable"></i>
-            <h3>ფესვები</h3>
-            <p>კვადრატული ფესვები</p>
-        </a>
-    </div>
-
-</section>
-
-<section id="progress" class="stats-section">
-
-    <h2>შენი პროგრესი</h2>
-    <div class="stats-grid">
-        <div class="stat-card">
-            <h3 id="xp-value">0</h3>
-            <p>XP</p>
+<main>
+    <section id="progress" class="section">
+        <div class="section-title">
+            <h2>ჩემი პროგრესი</h2>
+            <p>ქულები, დონე და დასრულებული თემები ინახება ბრაუზერში.</p>
         </div>
-        <div class="stat-card">
-            <h3 id="level-value">1</h3>
-            <p>დონე</p>
+
+        <div class="stats-grid">
+            <article class="stat-card">
+                <span>XP</span>
+                <strong id="xpValue">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>დონე</span>
+                <strong id="levelValue">1</strong>
+            </article>
+            <article class="stat-card">
+                <span>დასრულებული თემები</span>
+                <strong><span id="completedValue">0</span>/6</strong>
+            </article>
         </div>
-        <div class="stat-card">
-            <h3 id="completed-topics">0</h3>
-            <p>დასრულებული თემები</p>
+
+        <div class="progress-wrap">
+            <div class="progress-info">
+                <span>საერთო პროგრესი</span>
+                <strong id="progressPercent">0%</strong>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
         </div>
-    </div>
+    </section>
 
-</section>
+    <section id="topics" class="section">
+        <div class="section-title">
+            <h2>სასწავლო თემები</h2>
+            <p>აირჩიე თემა, წაიკითხე თეორია, შეასრულე სავარჯიშოები და გაიარე ტესტი.</p>
+        </div>
 
-<section class="progress-section">
-    <h2>საერთო პროგრესი</h2>
-    <div class="progress-container">
-        <div class="progress-bar" id="progress-bar"></div>
-    </div>
-    <p id="progress-text">0%</p>
+        <div class="topic-grid">
+            <a class="topic-card" href="pages/fractions.html" data-topic="fractions">
+                <span class="topic-icon">½</span>
+                <h3>წილადები</h3>
+                <p>წილადის მნიშვნელობა, შეკრება, გამოკლება და შედარება.</p>
+                <small>გაკვეთილი + ტესტი</small>
+            </a>
+            <a class="topic-card" href="pages/percentages.html" data-topic="percentages">
+                <span class="topic-icon">%</span>
+                <h3>პროცენტები</h3>
+                <p>პროცენტის პოვნა, ფასდაკლება და ზრდა პროცენტებით.</p>
+                <small>გაკვეთილი + ტესტი</small>
+            </a>
+            <a class="topic-card" href="pages/algebra.html" data-topic="algebra">
+                <span class="topic-icon">x</span>
+                <h3>ალგებრა</h3>
+                <p>ცვლადები, განტოლებები და მარტივი ალგებრული გარდაქმნები.</p>
+                <small>გაკვეთილი + ტესტი</small>
+            </a>
+            <a class="topic-card" href="pages/geometry.html" data-topic="geometry">
+                <span class="topic-icon">△</span>
+                <h3>გეომეტრია</h3>
+                <p>ფიგურები, პერიმეტრი, ფართობი და კუთხეები.</p>
+                <small>გაკვეთილი + ტესტი</small>
+            </a>
+            <a class="topic-card" href="pages/powers.html" data-topic="powers">
+                <span class="topic-icon">a²</span>
+                <h3>ხარისხები</h3>
+                <p>ხარისხის საფუძველი, მაჩვენებელი და ძირითადი წესები.</p>
+                <small>გაკვეთილი + ტესტი</small>
+            </a>
+            <a class="topic-card" href="pages/roots.html" data-topic="roots">
+                <span class="topic-icon">√</span>
+                <h3>ფესვები</h3>
+                <p>კვადრატული ფესვი, გამარტივება და შეფასება.</p>
+                <small>გაკვეთილი + ტესტი</small>
+            </a>
+        </div>
+    </section>
 
-</section>
+    <section id="achievements" class="section">
+        <div class="section-title">
+            <h2>მიღწევები</h2>
+            <p>მიღწევები ავტომატურად იხსნება სწავლისას.</p>
+        </div>
+        <div id="achievementList" class="achievement-grid"></div>
+    </section>
+</main>
 
 <footer class="footer">
-    <p>
-        © 2026 MathMaster
-    </p>
-
+    <p>MathMaster © 2026 • შექმნილია პირველი კურსის ვებ პროგრამირების კონკურსისთვის</p>
 </footer>
 
 <script src="script.js"></script>
-
 </body>
 </html>

@@ -1,41 +1,27 @@
 <!DOCTYPE html>
 <html lang="ka">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>წილადების ტესტი</title>
-
-    <link rel="stylesheet" href="../style.css">
+<head><meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>წილადების ტესტი - MathMaster</title>
+    <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-
-<section class="hero">
-
-    <div class="hero-content">
-
-        <h1>🍕 წილადების ტესტი</h1>
-
-        <p>
-            უპასუხე 10 კითხვას და მიიღე XP.
-        </p>
-
-    </div>
-
-</section>
-
-<div class="quiz-container">
-
-    <h2 id="question"></h2>
-
-    <div id="answers"></div>
-
-    <button id="nextBtn">
-        შემდეგი
-    </button>
-
-</div>
-
-<script src="../js/fractions-quiz.js"></script>
-
+<main class="quiz-page">
+    <section class="quiz-card">
+        <div class="quiz-top">
+            <span id="quizTitle">ტესტი</span>
+            <span id="quizCounter">1/10</span>
+        </div>
+        <div class="progress-bar"><div id="quizProgress"></div>
+        </div>
+        <h1 id="questionText" class="question"></h1>
+        <div id="options" class="options"></div>
+        <div class="actions"><button id="nextBtn" class="btn primary">შემდეგი</button>
+            <a class="btn ghost" href="../index.html">მთავარზე დაბრუნება</a>
+        </div>
+        <div id="resultBox"></div>
+    </section>
+</main>
+<script src="../script.js"></script><script src="../js/quiz-engine.js"></script><script src="../js/fractions-quiz.js"></script>
 </body>
 </html>

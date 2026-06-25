@@ -1,131 +1,22 @@
 <!DOCTYPE html>
 <html lang="ka">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>პროცენტები | MathMaster</title>
-
-    <link rel="stylesheet" href="../style.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>პროცენტები - MathMaster</title><link rel="stylesheet" href="../style.css" /></head>
 <body>
-
-<section class="hero">
-
-    <div class="hero-content">
-
-        <h1>📊 პროცენტები</h1>
-
-        <p>
-            ისწავლე პროცენტების გამოთვლა მარტივად და პრაქტიკული მაგალითებით.
-        </p>
-
+<nav class="navbar">
+    <a class="logo" href="../index.html">
+        <img src="../assets/images/logo.png" alt="MathMaster ლოგო">
+        <span>MathMaster</span>
+    </a>
+    <div class="nav-links"><a href="../index.html">მთავარი</a><a href="../quizzes/percentages-quiz.html">ტესტი</a></div></nav>
+<header class="hero"><div class="hero-content"><span class="badge">თემა 2</span><h1>პროცენტები</h1><p>პროცენტი ნიშნავს ასიდან რამდენ ნაწილს. ეს ცოდნა საჭიროა ფასდაკლების, ზრდისა და სტატისტიკის გასაგებად.</p></div></header>
+<main class="section lesson-grid">
+    <div>
+        <section class="content-card"><h2>თეორია</h2><p>პროცენტი არის რიცხვის ასეული ნაწილი. 25% ნიშნავს 25/100-ს, ანუ ერთ მეოთხედს. რიცხვის პროცენტის საპოვნელად რიცხვი უნდა გავამრავლოთ პროცენტზე და გავყოთ 100-ზე.</p><p>მაგალითად, 200-ის 15% არის 200 × 15 / 100 = 30.</p></section>
+        <section class="content-card"><h2>მაგალითები</h2><ul><li>100-ის 20% = 20</li><li>80-ის 50% = 40</li><li>300-ის 10% = 30</li><li>ფასი 60 ლარი, ფასდაკლება 25%: იკლებს 15 ლარით</li></ul></section>
+        <section class="content-card"><h2>სავარჯიშოები</h2><ol><li>იპოვე 150-ის 10%</li><li>იპოვე 90-ის 50%</li><li>რა არის 25% წილადად?</li><li>თუ ფასი 120 ლარია და გაიზარდა 10%-ით, რამდენი გახდა?</li></ol></section>
     </div>
-
-</section>
-
-<div class="topic-page">
-
-    <div class="topic-card-content">
-
-        <h2>რა არის პროცენტი?</h2>
-
-        <p>
-            პროცენტი ნიშნავს "ასიდან".
-            მაგალითად, 50% ნიშნავს 100-დან 50 ნაწილს.
-        </p>
-
-        <div class="example-box">
-            50% = 50 / 100 = 0.5
-        </div>
-
-    </div>
-
-    <div class="topic-card-content">
-
-        <h2>პროცენტის პოვნა</h2>
-
-        <p>
-            რიცხვის პროცენტის საპოვნელად
-            რიცხვი გაამრავლე პროცენტზე და გაყავი 100-ზე.
-        </p>
-
-        <div class="example-box">
-            20% of 50 = (20 × 50) ÷ 100 = 10
-        </div>
-
-    </div>
-
-    <div class="topic-card-content">
-
-        <h2>პროცენტის გაზრდა</h2>
-
-        <p>
-            თუ რიცხვი იზრდება 10%-ით,
-            მას ემატება მისი 10%.
-        </p>
-
-        <div class="example-box">
-            100 + 10% = 110
-        </div>
-
-    </div>
-
-    <div class="topic-card-content">
-
-        <h2>პროცენტის შემცირება</h2>
-
-        <p>
-            თუ რიცხვი მცირდება 25%-ით,
-            მას აკლდება მისი 25%.
-        </p>
-
-        <div class="example-box">
-            200 − 25% = 150
-        </div>
-
-    </div>
-
-    <div class="topic-card-content">
-
-        <h2>სავარჯიშო</h2>
-
-        <p>
-            იპოვე 30% რიცხვისგან 200.
-        </p>
-
-        <div class="example-box">
-            პასუხი: 60
-        </div>
-
-    </div>
-
-    <div class="topic-buttons">
-
-        <button class="topic-btn"
-                onclick="completeTopic()">
-            ⭐ თემის დასრულება
-        </button>
-
-        <a href="../quizzes/percentages-quiz.html"
-           class="topic-btn">
-            📝 ტესტის დაწყება
-        </a>
-
-        <a href="../index.html"
-           class="topic-btn">
-            🏠 მთავარი გვერდი
-        </a>
-
-    </div>
-
-</div>
-
+    <aside class="content-card"><h3>მოქმედებები</h3><div class="actions"><button class="btn primary" onclick="completeTopic('percentages')">თემის დასრულება</button><a class="btn secondary" href="../quizzes/percentages-quiz.html">ტესტის დაწყება</a><a class="btn ghost" href="../index.html">მთავარზე დაბრუნება</a></div></aside>
+</main>
 <script src="../script.js"></script>
-
 </body>
 </html>

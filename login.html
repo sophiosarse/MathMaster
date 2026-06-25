@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>შესვლა - MathMaster</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<nav class="navbar">
+    <a class="logo" href="index.html">MathMaster</a>
+    <div class="nav-links">
+        <a href="register.html">რეგისტრაცია</a>
+    </div>
+</nav>
+
+<main class="quiz-page">
+    <section class="quiz-card">
+        <div class="section-title">
+            <h2>შესვლა</h2>
+            <p>შედი ანგარიშში და გააგრძელე შენი პროგრესი.</p>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+            <label>მომხმარებლის სახელი</label>
+            <input id="loginUsername" type="text" required placeholder="მაგ: nika" />
+
+            <label>პაროლი</label>
+            <input id="loginPassword" type="password" required placeholder="შეიყვანე პაროლი" />
+
+            <button class="btn primary" type="submit">შესვლა</button>
+        </form>
+
+        <p class="auth-text">
+            ჯერ არ გაქვს ანგარიში?
+            <a href="register.html">რეგისტრაცია</a>
+        </p>
+
+        <div id="authMessage"></div>
+    </section>
+</main>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
