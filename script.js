@@ -22,30 +22,36 @@ function getUser() {
     return JSON.parse(localStorage.getItem("mathmasterUser"));
 }
 
-function requireAuth() {
-    const user = getUser();
+function getRegisterPath() {
+    const path = window.location.pathname;
+    return path.includes("/pages/") || path.includes("/quizzes/") ? "../register.html" : "register.html";
+}
 
-    if (!user) {
-        const currentPath = window.location.pathname;
-        const isAuthPage = currentPath.includes("login.html") || currentPath.includes("register.html");
+function getLoginPath() {
+    const path = window.location.pathname;
+    return path.includes("/pages/") || path.includes("/quizzes/") ? "../login.html" : "login.html";
+}
 
-        if (!isAuthPage) {
-            const prefix = currentPath.includes("/pages/") || currentPath.includes("/quizzes/") ? "../" : "";
-            window.location.href = `${prefix}login.html`;
-        }
+function redirectToRegister() {
+    window.location.href = getRegisterPath();
+}
 
-        return null;
+function isProtectedPage() {
+    const path = window.location.pathname;
+    return path.includes("/pages/") || path.includes("/quizzes/");
+}
+
+function protectLessonsAndQuizzes() {
+    if (isProtectedPage() && !getUser()) {
+        redirectToRegister();
     }
-
-    return user;
 }
 
 function logout() {
-    const prefix = window.location.pathname.includes("/pages/") || window.location.pathname.includes("/quizzes/") ? "../" : "";
     localStorage.removeItem("mathmasterUser");
     localStorage.removeItem("mathmasterToken");
     localStorage.removeItem("mathmasterState");
-    window.location.href = `${prefix}login.html`;
+    window.location.href = getLoginPath();
 }
 
 function defaultState() {
@@ -58,10 +64,16 @@ function defaultState() {
 }
 
 function getState() {
+    if (!getUser()) return defaultState();
     return JSON.parse(localStorage.getItem("mathmasterState")) || defaultState();
 }
 
 function saveState(state) {
+    if (!getUser()) {
+        redirectToRegister();
+        return;
+    }
+
     state.unlocked = achievements.filter(a => a.check(state)).map(a => a.id);
     localStorage.setItem("mathmasterState", JSON.stringify(state));
     syncBackend(state);
@@ -69,10 +81,25 @@ function saveState(state) {
 
 async function loadProgressFromBackend() {
     const user = getUser();
-    if (!user) return;
+    const token = localStorage.getItem("mathmasterToken");
+
+    if (!user || !token) {
+        localStorage.removeItem("mathmasterState");
+        return;
+    }
 
     try {
-        const response = await fetch(`${API_URL}/progress/load/${user.username}`);
+        const response = await fetch(`${API_URL}/progress/load`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        if (response.status === 401) {
+            logout();
+            return;
+        }
+
         const data = await response.json();
 
         if (data.progress) {
@@ -87,32 +114,47 @@ async function loadProgressFromBackend() {
             localStorage.setItem("mathmasterState", JSON.stringify(state));
         }
     } catch {
-        console.log("პროგრესის ჩატვირთვა MongoDB-დან ვერ მოხერხდა.");
+        console.log("პროგრესის ჩატვირთვა ვერ მოხერხდა.");
     }
 }
 
 async function syncBackend(state) {
-    const user = getUser();
-    if (!user) return;
+    const token = localStorage.getItem("mathmasterToken");
+
+    if (!getUser() || !token) {
+        redirectToRegister();
+        return;
+    }
 
     try {
-        await fetch(`${API_URL}/progress/save`, {
+        const response = await fetch(`${API_URL}/progress/save`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
             body: JSON.stringify({
-                username: user.username,
                 xp: state.xp,
                 completed: state.completed,
                 quizResults: state.quizResults,
                 unlocked: state.unlocked
             })
         });
+
+        if (response.status === 401) {
+            logout();
+        }
     } catch {
-        console.log("სერვერი ამჟამად გამორთულია, პროგრესი დროებით ბრაუზერში ინახება.");
+        console.log("პროგრესის შენახვა ვერ მოხერხდა.");
     }
 }
 
 function addXP(amount) {
+    if (!getUser()) {
+        redirectToRegister();
+        return;
+    }
+
     const state = getState();
     state.xp += amount;
     saveState(state);
@@ -120,15 +162,17 @@ function addXP(amount) {
 }
 
 function completeTopic(topic) {
+    if (!getUser()) {
+        redirectToRegister();
+        return;
+    }
+
     const state = getState();
 
     if (!state.completed.includes(topic)) {
         state.completed.push(topic);
         state.xp += 50;
         saveState(state);
-        alert(`თემა "${topics[topic]}" დასრულდა! მიიღე +50 XP.`);
-    } else {
-        alert("ეს თემა უკვე დასრულებულია.");
     }
 
     renderDashboard();
@@ -145,12 +189,26 @@ function getLevel(xp) {
 function renderUserPanel() {
     const user = getUser();
     const navLinks = document.querySelector(".nav-links");
+    const authButtons = document.querySelectorAll(".guest-auth");
 
-    if (!user || !navLinks || document.getElementById("logoutBtn")) return;
+    if (!navLinks) return;
+
+    if (!user) {
+        authButtons.forEach(button => {
+            button.style.display = "inline-flex";
+        });
+        return;
+    }
+
+    authButtons.forEach(button => {
+        button.style.display = "none";
+    });
+
+    if (document.getElementById("logoutBtn")) return;
 
     const userLabel = document.createElement("span");
     userLabel.className = "user-label";
-    userLabel.textContent = user.username;
+    userLabel.textContent = user.name || user.email;
 
     const logoutBtn = document.createElement("button");
     logoutBtn.id = "logoutBtn";
@@ -160,6 +218,17 @@ function renderUserPanel() {
 
     navLinks.appendChild(userLabel);
     navLinks.appendChild(logoutBtn);
+}
+
+function protectTopicCards() {
+    document.querySelectorAll(".topic-card").forEach(card => {
+        card.addEventListener("click", event => {
+            if (!getUser()) {
+                event.preventDefault();
+                redirectToRegister();
+            }
+        });
+    });
 }
 
 function renderDashboard() {
@@ -177,7 +246,9 @@ function renderDashboard() {
 
     document.querySelectorAll(".topic-card").forEach(card => {
         const topic = card.dataset.topic;
-        if (state.completed.includes(topic)) card.classList.add("completed");
+        if (state.completed.includes(topic)) {
+            card.classList.add("completed");
+        }
     });
 
     renderAchievements(state);
@@ -190,6 +261,7 @@ function renderAchievements(state) {
 
     list.innerHTML = achievements.map(a => {
         const open = state.unlocked.includes(a.id);
+
         return `
       <article class="achievement-card ${open ? "" : "locked"}">
         <strong>${open ? "🏆 " : "🔒 "}${a.title}</strong>
@@ -205,9 +277,12 @@ function setText(id, value) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-    const user = requireAuth();
-    if (!user) return;
+    protectLessonsAndQuizzes();
+    protectTopicCards();
 
-    await loadProgressFromBackend();
+    if (getUser()) {
+        await loadProgressFromBackend();
+    }
+
     renderDashboard();
 });

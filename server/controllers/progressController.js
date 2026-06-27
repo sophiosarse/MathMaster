@@ -12,38 +12,48 @@ function getLevel(xp) {
 
 exports.saveProgress = async (req, res) => {
     try {
-        const { username, xp, completed, quizResults, unlocked } = req.body;
+        const userId = req.user.id;
+        const { xp, completed, quizResults, unlocked } = req.body;
 
         const progress = await Progress.findOneAndUpdate(
-            { username },
-            { username, xp, completed, quizResults },
+            { userId },
+            { userId, xp, completed, quizResults },
             { new: true, upsert: true }
         );
 
         await Achievement.findOneAndUpdate(
-            { username },
-            { username, unlocked },
+            { userId },
+            { userId, unlocked },
             { new: true, upsert: true }
         );
 
-        await User.findOneAndUpdate(
-            { username },
-            { username, xp, level: getLevel(xp) },
-            { new: true, upsert: true }
+        await User.findByIdAndUpdate(
+            userId,
+            { xp, level: getLevel(xp) },
+            { new: true }
         );
 
         res.json({ message: "პროგრესი შენახულია", progress });
     } catch (error) {
-        res.status(500).json({ message: "პროგრესის შენახვა ვერ მოხერხდა", error: error.message });
+        res.status(500).json({
+            message: "პროგრესის შენახვა ვერ მოხერხდა",
+            error: error.message
+        });
     }
 };
 
 exports.loadProgress = async (req, res) => {
     try {
-        const progress = await Progress.findOne({ username: req.params.username });
-        const achievement = await Achievement.findOne({ username: req.params.username });
+        const userId = req.user.id;
+
+        const progress = await Progress.findOne({ userId });
+        const achievement = await Achievement.findOne({ userId });
+
         res.json({ progress, achievement });
     } catch (error) {
-        res.status(500).json({ message: "პროგრესის ჩატვირთვა ვერ მოხერხდა", error: error.message });
+        res.status(500).json({
+            message: "პროგრესის ჩატვირთვა ვერ მოხერხდა",
+            error: error.message
+        });
     }
 };

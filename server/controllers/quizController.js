@@ -2,8 +2,13 @@ const Progress = require("../models/Progress");
 
 exports.saveQuizResult = async (req, res) => {
     try {
-        const { username, topic, score, percent } = req.body;
-        const progress = await Progress.findOne({ username }) || new Progress({ username });
+        const { userId, topic, score, percent } = req.body;
+
+        if (!userId) {
+            return res.status(400).json({ message: "მომხმარებელი ვერ მოიძებნა" });
+        }
+
+        const progress = await Progress.findOne({ userId }) || new Progress({ userId });
 
         progress.quizResults = {
             ...progress.quizResults,
@@ -11,6 +16,7 @@ exports.saveQuizResult = async (req, res) => {
         };
 
         await progress.save();
+
         res.json({ message: "ტესტის შედეგი შენახულია", progress });
     } catch (error) {
         res.status(500).json({ message: "ტესტის შედეგის შენახვა ვერ მოხერხდა", error: error.message });

@@ -12,10 +12,13 @@
         <img src="assets/images/logo.png" alt="MathMaster ლოგო">
         <span>MathMaster</span>
     </a>
+
     <div class="nav-links">
         <a href="#topics">თემები</a>
         <a href="#achievements">მიღწევები</a>
         <a href="#progress">პროგრესი</a>
+        <a class="btn secondary nav-btn guest-auth" href="login.html">შესვლა</a>
+        <a class="btn primary nav-btn guest-auth" href="register.html">რეგისტრაცია</a>
     </div>
 </nav>
 
@@ -23,7 +26,7 @@
     <div class="hero-content">
         <span class="badge">ქართული მათემატიკის პლატფორმა</span>
         <h1>ისწავლე მათემატიკა მარტივად, ნაბიჯ-ნაბიჯ</h1>
-        <p>წილადები, პროცენტები, ალგებრა, გეომეტრია, ხარისხები და ფესვები ერთ თანამედროვე სასწავლო სივრცეში.</p>
+        <p>აირჩიე თემა, დარეგისტრირდი და შენი პროგრესი, XP და მიღწევები უსაფრთხოდ შეინახება.</p>
         <a class="btn primary" href="#topics">სწავლის დაწყება</a>
     </div>
 </header>
@@ -32,7 +35,7 @@
     <section id="progress" class="section">
         <div class="section-title">
             <h2>ჩემი პროგრესი</h2>
-            <p>ქულები, დონე და დასრულებული თემები ინახება ბრაუზერში.</p>
+            <p>პროგრესი ინახება მხოლოდ რეგისტრირებული მომხმარებლისთვის.</p>
         </div>
 
         <div class="stats-grid">
@@ -40,10 +43,12 @@
                 <span>XP</span>
                 <strong id="xpValue">0</strong>
             </article>
+
             <article class="stat-card">
                 <span>დონე</span>
                 <strong id="levelValue">1</strong>
             </article>
+
             <article class="stat-card">
                 <span>დასრულებული თემები</span>
                 <strong><span id="completedValue">0</span>/6</strong>
@@ -64,7 +69,7 @@
     <section id="topics" class="section">
         <div class="section-title">
             <h2>სასწავლო თემები</h2>
-            <p>აირჩიე თემა, წაიკითხე თეორია, შეასრულე სავარჯიშოები და გაიარე ტესტი.</p>
+            <p>თუ ჯერ არ ხარ რეგისტრირებული, თემაზე დაჭერისას რეგისტრაციის გვერდზე გადახვალ.</p>
         </div>
 
         <div class="topic-grid">
@@ -74,30 +79,35 @@
                 <p>წილადის მნიშვნელობა, შეკრება, გამოკლება და შედარება.</p>
                 <small>გაკვეთილი + ტესტი</small>
             </a>
+
             <a class="topic-card" href="pages/percentages.html" data-topic="percentages">
                 <span class="topic-icon">%</span>
                 <h3>პროცენტები</h3>
                 <p>პროცენტის პოვნა, ფასდაკლება და ზრდა პროცენტებით.</p>
                 <small>გაკვეთილი + ტესტი</small>
             </a>
+
             <a class="topic-card" href="pages/algebra.html" data-topic="algebra">
                 <span class="topic-icon">x</span>
                 <h3>ალგებრა</h3>
                 <p>ცვლადები, განტოლებები და მარტივი ალგებრული გარდაქმნები.</p>
                 <small>გაკვეთილი + ტესტი</small>
             </a>
+
             <a class="topic-card" href="pages/geometry.html" data-topic="geometry">
                 <span class="topic-icon">△</span>
                 <h3>გეომეტრია</h3>
                 <p>ფიგურები, პერიმეტრი, ფართობი და კუთხეები.</p>
                 <small>გაკვეთილი + ტესტი</small>
             </a>
+
             <a class="topic-card" href="pages/powers.html" data-topic="powers">
                 <span class="topic-icon">a²</span>
                 <h3>ხარისხები</h3>
                 <p>ხარისხის საფუძველი, მაჩვენებელი და ძირითადი წესები.</p>
                 <small>გაკვეთილი + ტესტი</small>
             </a>
+
             <a class="topic-card" href="pages/roots.html" data-topic="roots">
                 <span class="topic-icon">√</span>
                 <h3>ფესვები</h3>
@@ -112,12 +122,13 @@
             <h2>მიღწევები</h2>
             <p>მიღწევები ავტომატურად იხსნება სწავლისას.</p>
         </div>
+
         <div id="achievementList" class="achievement-grid"></div>
     </section>
 </main>
 
 <footer class="footer">
-    <p>MathMaster © 2026 • შექმნილია პირველი კურსის ვებ პროგრამირების კონკურსისთვის</p>
+    <p>MathMaster © 2026 • ქართული საგანმანათლებლო პლატფორმა</p>
 </footer>
 
 <script src="script.js"></script>

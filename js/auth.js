@@ -24,11 +24,11 @@ function logout() {
     window.location.href = "login.html";
 }
 
-async function registerUser(username, password) {
+async function registerUser(name, email, password) {
     const response = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password })
+        body: JSON.stringify({ name, email, password })
     });
 
     const data = await response.json();
@@ -40,11 +40,11 @@ async function registerUser(username, password) {
     return data;
 }
 
-async function loginUser(username, password) {
+async function loginUser(email, password) {
     const response = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password })
+        body: JSON.stringify({ email, password })
     });
 
     const data = await response.json();
@@ -61,11 +61,12 @@ if (registerForm) {
     registerForm.addEventListener("submit", async event => {
         event.preventDefault();
 
-        const username = document.getElementById("registerUsername").value.trim();
+        const name = document.getElementById("registerName").value.trim();
+        const email = document.getElementById("registerEmail").value.trim().toLowerCase();
         const password = document.getElementById("registerPassword").value;
 
         try {
-            const data = await registerUser(username, password);
+            const data = await registerUser(name, email, password);
             saveUserSession(data);
             showAuthMessage("რეგისტრაცია წარმატებულია!", "success");
 
@@ -83,11 +84,11 @@ if (loginForm) {
     loginForm.addEventListener("submit", async event => {
         event.preventDefault();
 
-        const username = document.getElementById("loginUsername").value.trim();
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
         const password = document.getElementById("loginPassword").value;
 
         try {
-            const data = await loginUser(username, password);
+            const data = await loginUser(email, password);
             saveUserSession(data);
             showAuthMessage("შესვლა წარმატებულია!", "success");
 

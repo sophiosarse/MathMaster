@@ -9,6 +9,7 @@ function startQuiz(topic, title, questions) {
     quizTopic = topic;
     quizTitle = title;
     quiz = questions;
+
     document.getElementById("quizTitle").textContent = title;
     document.getElementById("nextBtn").addEventListener("click", nextQuestion);
     showQuestion();
@@ -16,6 +17,7 @@ function startQuiz(topic, title, questions) {
 
 function showQuestion() {
     selected = false;
+
     const q = quiz[current];
     document.getElementById("quizCounter").textContent = `${current + 1}/10`;
     document.getElementById("quizProgress").style.width = `${(current / quiz.length) * 100}%`;
@@ -23,9 +25,9 @@ function showQuestion() {
     document.getElementById("resultBox").innerHTML = "";
     document.getElementById("nextBtn").style.display = "none";
 
-    document.getElementById("options").innerHTML = q.options.map((option, index) => (
-        `<button class="option" onclick="selectAnswer(${index})">${option}</button>`
-    )).join("");
+    document.getElementById("options").innerHTML = q.options.map((option, index) => {
+        return `<button class="option" onclick="selectAnswer(${index})">${option}</button>`;
+    }).join("");
 }
 
 function selectAnswer(index) {
@@ -50,6 +52,7 @@ function selectAnswer(index) {
 
 function nextQuestion() {
     if (!selected) return;
+
     current++;
 
     if (current < quiz.length) {
@@ -69,7 +72,11 @@ function finishQuiz() {
     }
 
     const state = getState();
-    state.quizResults[quizTopic] = { score, percent, date: new Date().toISOString() };
+    state.quizResults[quizTopic] = {
+        score,
+        percent,
+        date: new Date().toISOString()
+    };
     saveState(state);
 
     document.querySelector(".quiz-card").innerHTML = `

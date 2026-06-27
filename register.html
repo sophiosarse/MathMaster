@@ -8,7 +8,10 @@
 </head>
 <body>
 <nav class="navbar">
-    <a class="logo" href="index.html">MathMaster</a>
+    <a class="logo" href="index.html">
+        <img src="assets/images/logo.png" alt="MathMaster ლოგო">
+        <span>MathMaster</span>
+    </a>
     <div class="nav-links">
         <a href="login.html">შესვლა</a>
     </div>
@@ -22,8 +25,11 @@
         </div>
 
         <form id="registerForm" class="auth-form">
-            <label>მომხმარებლის სახელი</label>
-            <input id="registerUsername" type="text" required minlength="3" placeholder="მაგ: mariam" />
+            <label>სახელი</label>
+            <input id="registerName" type="text" required minlength="2" placeholder="მაგ: მარიამი" />
+
+            <label>ელ-ფოსტა</label>
+            <input id="registerEmail" type="email" required placeholder="მაგ: mariam@example.com" />
 
             <label>პაროლი</label>
             <input id="registerPassword" type="password" required minlength="6" placeholder="მინიმუმ 6 სიმბოლო" />

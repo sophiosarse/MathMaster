@@ -6,7 +6,7 @@ const Achievement = require("../models/Achievement");
 
 function createToken(user) {
     return jwt.sign(
-        { id: user._id, username: user.username },
+        { id: user._id, email: user.email },
         process.env.JWT_SECRET || "mathmaster_secret_key",
         { expiresIn: "7d" }
     );
@@ -14,44 +14,46 @@ function createToken(user) {
 
 exports.register = async (req, res) => {
     try {
-        const { username, password } = req.body;
+        const { name, email, password } = req.body;
 
-        if (!username || !password) {
+        if (!name || !email || !password) {
             return res.status(400).json({ message: "შეავსე ყველა ველი" });
         }
 
-        if (username.length < 3) {
-            return res.status(400).json({ message: "მომხმარებლის სახელი მინიმუმ 3 სიმბოლო უნდა იყოს" });
+        if (name.length < 2) {
+            return res.status(400).json({ message: "სახელი მინიმუმ 2 სიმბოლო უნდა იყოს" });
         }
 
         if (password.length < 6) {
             return res.status(400).json({ message: "პაროლი მინიმუმ 6 სიმბოლო უნდა იყოს" });
         }
 
-        const existingUser = await User.findOne({ username });
+        const normalizedEmail = email.toLowerCase().trim();
+        const existingUser = await User.findOne({ email: normalizedEmail });
 
         if (existingUser) {
-            return res.status(400).json({ message: "ეს მომხმარებლის სახელი უკვე გამოყენებულია" });
+            return res.status(400).json({ message: "ამ ელ-ფოსტით ანგარიში უკვე არსებობს" });
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
         const user = await User.create({
-            username,
+            name: name.trim(),
+            email: normalizedEmail,
             password: hashedPassword,
             xp: 0,
             level: 1
         });
 
         await Progress.create({
-            username: user.username,
+            userId: user._id,
             xp: 0,
             completed: [],
             quizResults: {}
         });
 
         await Achievement.create({
-            username: user.username,
+            userId: user._id,
             unlocked: []
         });
 
@@ -60,7 +62,8 @@ exports.register = async (req, res) => {
             token: createToken(user),
             user: {
                 id: user._id,
-                username: user.username,
+                name: user.name,
+                email: user.email,
                 xp: user.xp,
                 level: user.level
             }
@@ -72,16 +75,17 @@ exports.register = async (req, res) => {
 
 exports.login = async (req, res) => {
     try {
-        const { username, password } = req.body;
+        const { email, password } = req.body;
 
-        if (!username || !password) {
+        if (!email || !password) {
             return res.status(400).json({ message: "შეავსე ყველა ველი" });
         }
 
-        const user = await User.findOne({ username });
+        const normalizedEmail = email.toLowerCase().trim();
+        const user = await User.findOne({ email: normalizedEmail });
 
         if (!user) {
-            return res.status(404).json({ message: "მომხმარებელი ვერ მოიძებნა" });
+            return res.status(404).json({ message: "ამ ელ-ფოსტით მომხმარებელი ვერ მოიძებნა" });
         }
 
         const passwordIsCorrect = await bcrypt.compare(password, user.password);
@@ -95,7 +99,8 @@ exports.login = async (req, res) => {
             token: createToken(user),
             user: {
                 id: user._id,
-                username: user.username,
+                name: user.name,
+                email: user.email,
                 xp: user.xp,
                 level: user.level
             }
