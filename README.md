@@ -39,3 +39,8 @@ npm -v
 4.ჩართეთ MongoDB.
 5.გაუშვით პროექტი:npm start
 6.ბრაუზერში გახსენით:http://localhost:5000
+
+
+სატესტო user_ის მინაცემები:
+ელ-ფოსტა: sofiosarsevanidze@mziuri.ge
+პაროლი: sofisofi
